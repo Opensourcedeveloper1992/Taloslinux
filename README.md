@@ -39,3 +39,22 @@ mkdir -p ~/k8s-lab && cat << 'EOF' > ~/k8s-lab/ROADMAP.md
 - [ ] Loading custom local Docker images into Talos (`containerd`)
 - [ ] Inspecting Talos immutable partitions via `talosctl`
 EOF
+
+## Progress Log
+
+### 2026-12-19 - Kubernetes Deployment and Pod Security
+
+- Reviewed the Docker fundamentals and Kubernetes primitives before continuing through Talos Linux.
+- Created the Talos Docker cluster and confirmed both the control plane and worker containers are running.
+- Used `talosctl dashboard -n 10.5.0.2` and inspected Talos components with `talosctl dashboard`.
+- Created a Deployment with:
+  ```bash
+  kubectl create deployment hello-talos --image=nginx
+  ```
+- Confirmed the Deployment created a running Pod:
+  - `hello-talos-5d78cf6794-jftxm`
+  - `READY 1/1`
+  - `STATUS Running`
+- Encountered a Pod Security `restricted:latest` warning for the default `nginx` container because it does not set a compliant container security context.
+- The warning did not stop the Pod; it indicates that Pod Security Admission is in `warn` mode for the namespace.
+- Next step: revisit Pod Security and recreate the workload with an unprivileged NGINX image and an explicit `securityContext`.
